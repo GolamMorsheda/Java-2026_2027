@@ -3,8 +3,8 @@ package graphics;
 
 
 public class Lampadina {
-    final static int minD = 20;
-    final static int maxD = 50;
+    final static int minD = 10;
+    final static int maxD = 40;
 
         private int potenza;
         private String colore;
@@ -39,27 +39,34 @@ public class Lampadina {
 
         public Color setColore(String colore){
                 colore = colore.toLowerCase();
+                Color base = Color.YELLOW;
                 this.colore = colore;
                 if (colore.equals("rosso")){
-                    return Color.RED;
+                    base = Color.RED;
                     //lampadina[n-1].setColor(Color.RED);
                 }
                 if (colore.equals("giallo")){
-                    return Color.YELLOW;
+                    base = Color.YELLOW;
                 }
                 if (colore.equals("verde")){
-                    return Color.GREEN;
+                    base = Color.GREEN;
                 }
                 if (colore.equals("arancio")){
-                    return Color.ORANGE;
+                    base = Color.ORANGE;
                 }
                 if (colore.equals("rosa")){
-                    return Color.PINK;
+                    base = Color.PINK;
                 }
                 if (colore.equals("blu")){
-                    return Color.BLUE;
+                    base = Color.BLUE;
                 }
-            return Color.YELLOW;
+                double fattoreBianco = (100 - this.intensita)/100.0;
+
+                int r = (int) Math.round(base.getRed() + (255 - base.getRed()) * fattoreBianco);
+                int g = (int) Math.round(base.getGreen() + (255 - base.getGreen()) * fattoreBianco);
+                int b = (int) Math.round(base.getBlue() + (255 - base.getBlue()) * fattoreBianco);
+
+                return new Color(r, g, b);
         }
 
         public void accendiTutte(){
@@ -101,10 +108,10 @@ public class Lampadina {
 
     public void setPotenza(int potenza, int n) {
         this.potenza = potenza;
-        if (potenza == 100){
-            lampadina[n - 1].grow(maxD - minD, maxD - minD);
-        }
-        lampadina[n - 1].grow(minD + (potenza * 0.3), minD + (potenza * 0.3));
+        double nuovaDimensione = minD + ((potenza / 100.0) * (maxD - minD));
+        double dimensioneAttuale = lampadina[n - 1].getWidth();
+        double delta = (nuovaDimensione - dimensioneAttuale) / 2.0;
+        lampadina[n - 1].grow(delta, delta);
     }
 
     public void aumentaLuminosita(){
@@ -112,19 +119,27 @@ public class Lampadina {
             if (this.intensita > 100){
                 this.intensita = 100;
             }
+    }
+
+    public void diminuisciLuminosita(){
+        this.intensita -=10;
+        if (this.intensita < 0){
+            this.intensita = 0;
         }
+    }
 
 
 
-        @Override
-        public String toString() {
-            return "Lampadina{" +
-                    "potenza=" + potenza +
-                    ", colore='" + colore + '\'' +
-                    ", intensita=" + intensita +
-                    ", accesa=" + accesa +
-                    ", nome='" + nome + '\'' +
-                    '}';
-        }
+
+    @Override
+    public String toString() {
+        return "Lampadina{" +
+                "potenza=" + potenza +
+                ", colore='" + colore + '\'' +
+                ", intensita=" + intensita +
+                ", accesa=" + accesa +
+                ", nome='" + nome + '\'' +
+                '}';
+    }
 
 }
