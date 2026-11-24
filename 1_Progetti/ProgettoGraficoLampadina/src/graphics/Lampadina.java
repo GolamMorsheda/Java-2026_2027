@@ -1,6 +1,10 @@
 package graphics;
 
+
+
 public class Lampadina {
+    final static int minD = 20;
+    final static int maxD = 50;
 
         private int potenza;
         private String colore;
@@ -9,6 +13,7 @@ public class Lampadina {
         private String nome;
 
         Ellipse [] lampadina = new Ellipse[5];
+
         public Lampadina(int potenza){
             this.potenza = potenza;
             if (this.potenza < 1 || this.potenza > 100) {
@@ -19,7 +24,7 @@ public class Lampadina {
             this.accesa = false;
             this.nome = "";
             for (int i = 0; i < 5; i++) {
-                lampadina[i] = new Ellipse(50, 50*i, 30, 30);
+                lampadina[i] = new Ellipse(50, 50*i, minD, minD);
                 lampadina[i].draw();
             }
         }
@@ -96,7 +101,10 @@ public class Lampadina {
 
     public void setPotenza(int potenza, int n) {
         this.potenza = potenza;
-        lampadina[n].grow(potenza*);
+        if (potenza == 100){
+            lampadina[n - 1].grow(maxD - minD, maxD - minD);
+        }
+        lampadina[n - 1].grow(minD + (potenza * 0.3), minD + (potenza * 0.3));
     }
 
     public void aumentaLuminosita(){

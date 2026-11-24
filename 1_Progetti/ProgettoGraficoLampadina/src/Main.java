@@ -26,6 +26,9 @@ public class Main {
                 case 4:
                     l.setNome("cucina", 4);
                     break;
+                case 5:
+                    l.setPotenza(50, 2);
+                    break;
             }
 
         }while (scelta != 0);
