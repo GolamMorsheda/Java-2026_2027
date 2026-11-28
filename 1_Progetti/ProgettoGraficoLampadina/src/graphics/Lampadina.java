@@ -23,10 +23,10 @@ public class Lampadina {
             this.intensita = 100;
             this.accesa = false;
             this.nome = "";
-            for (int i = 0; i < 5; i++) {
+            /*for (int i = 0; i < 5; i++) {
                 lampadina[i] = new Ellipse(50, 50*i, minD, minD);
                 lampadina[i].draw();
-            }
+            }*/
         }
 
         public Lampadina(Lampadina l) {
@@ -69,21 +69,21 @@ public class Lampadina {
                 return new Color(r, g, b);
         }
 
-        public void accendiTutte(){
+        /*public void accendiTutte(){
             this.accesa = true;
             for (int i = 0; i < 5; i++) {
                 lampadina[i].setColor(setColore(colore));
                 lampadina[i].fill();
             }
-        }
+        }*/
 
-        public void spegniTutte(){
+        /*public void spegniTutte(){
             this.accesa = false;
             for (int i = 0; i < 5; i++) {
                 lampadina[i].setColor(Color.BLACK);
                 lampadina[i].fill();
             }
-        }
+        }*/
 
         public void accendi(int n){
             if (n > 0 && n < 6){

@@ -29,6 +29,12 @@ public class Main {
                 case 5:
                     l.setPotenza(50, 2);
                     break;
+                case 6:
+                    l.aumentaLuminosita();
+                    break;
+                case 7:
+                    l.diminuisciLuminosita();
+                    break;
             }
 
         }while (scelta != 0);
