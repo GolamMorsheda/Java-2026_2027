@@ -127,7 +127,7 @@ dietro le quinte usa le API grafiche di Java.</p>
 <ul>
 <li><code>src/graphics/</code> contiene la libreria usata dagli
 esempi.</li>
-<li><code>src/Main.java</code> importa <code>graphics.*</code> e propone
+<li><code>src/graphics.Main.java</code> importa <code>graphics.*</code> e propone
 tre prove: ellisse, rettangolo rosso oppure immagine con testo.</li>
 <li><code>java.png</code> è l’immagine locale mostrata dalla terza
 prova.</li>
@@ -173,7 +173,7 @@ contiene l’ellisse.</li>
 <p><code>draw()</code> mostra il contorno; <code>fill()</code> riempie
 l’interno di rettangoli ed ellissi.</p>
 <div class="sourceCode" id="cb3"><pre
-class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Main <span class="op">{</span></span>
+class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> graphics.Main <span class="op">{</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span><span class="op">[]</span> args<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Rectangle</span> r <span class="op">=</span> <span class="kw">new</span> <span class="bu">Rectangle</span><span class="op">(</span><span class="dv">40</span><span class="op">,</span> <span class="dv">40</span><span class="op">,</span> <span class="dv">180</span><span class="op">,</span> <span class="dv">100</span><span class="op">);</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        r<span class="op">.</span><span class="fu">setColor</span><span class="op">(</span><span class="bu">Color</span><span class="op">.</span><span class="fu">RED</span><span class="op">);</span></span>
@@ -252,7 +252,7 @@ nitide.</p>
 </section>
 <section id="leggere-lesempio-del-progetto" class="slide level2">
 <h2>11 · Leggere l’esempio del progetto</h2>
-<p>In <code>src/Main.java</code> il programma chiede quale prova
+<p>In <code>src/graphics.Main.java</code> il programma chiede quale prova
 eseguire:</p>
 <ol type="1">
 <li><strong>Ellisse</strong>: crea

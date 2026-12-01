@@ -6,7 +6,7 @@ La libreria non fa parte delle API standard di Java. In questo progetto le sue c
 
 ## Contenuto del progetto
 
-- `src/Main.java` è il programma di esempio.
+- `src/graphics.Main.java` è il programma di esempio.
 - `src/graphics/` contiene la libreria: `Canvas`, `Shape`, `Color`, `Rectangle`, `Ellipse`, `Line`, `Text` e `Picture`.
 - `java.png` è l'immagine usata dall'esempio che mostra una figura con una didascalia.
 - `slides.md` contiene una versione sintetica degli argomenti, organizzata in slide.
@@ -15,14 +15,14 @@ Il programma principale presenta un menu: inserisci `1` per disegnare un'ellisse
 
 ## Avviare il progetto
 
-Apri il progetto nell'IDE e avvia la classe `Main`. Se usi IntelliJ IDEA, assicurati che la cartella di lavoro della configurazione di esecuzione sia la cartella principale del progetto: così il percorso relativo `java.png` viene risolto correttamente.
+Apri il progetto nell'IDE e avvia la classe `graphics.Main`. Se usi IntelliJ IDEA, assicurati che la cartella di lavoro della configurazione di esecuzione sia la cartella principale del progetto: così il percorso relativo `java.png` viene risolto correttamente.
 
 In alternativa, da una shell nella cartella principale puoi compilare ed eseguire con:
 
 ~~~sh
 mkdir -p out
-javac -d out src/graphics/*.java src/Main.java
-java -cp out Main
+javac -d out src/graphics/*.java src/graphics.Main.java
+java -cp out graphics.Main
 ~~~
 
 Non serve creare manualmente un `JFrame`. La libreria crea e gestisce la propria finestra quando un oggetto viene mostrato.

@@ -16,7 +16,7 @@ La libreria è pensata per imparare e creare semplici visualizzazioni; dietro le
 ## 2 · Com’è organizzato questo progetto
 
 - `src/graphics/` contiene la libreria usata dagli esempi.
-- `src/Main.java` importa `graphics.*` e propone tre prove: ellisse, rettangolo rosso oppure immagine con testo.
+- `src/graphics.Main.java` importa `graphics.*` e propone tre prove: ellisse, rettangolo rosso oppure immagine con testo.
 - `java.png` è l’immagine locale mostrata dalla terza prova.
 
 Per iniziare, il progetto include già le classi: basta importarle e creare gli oggetti. In un altro progetto, si possono includere le classi necessarie della libreria o scaricarla dalla [pagina di Horstmann](https://horstmann.com/sjsu/graphics/).
@@ -55,7 +55,7 @@ Text      t = new Text(x, y, "Ciao!");
 `draw()` mostra il contorno; `fill()` riempie l’interno di rettangoli ed ellissi.
 
 ```java
-public class Main {
+public class graphics.Main {
     public static void main(String[] args) {
         Rectangle r = new Rectangle(40, 40, 180, 100);
         r.setColor(Color.RED);
@@ -130,7 +130,7 @@ Canvas.snapshot();  // sfuma il disegno attuale sullo sfondo
 
 ## 11 · Leggere l’esempio del progetto
 
-In `src/Main.java` il programma chiede quale prova eseguire:
+In `src/graphics.Main.java` il programma chiede quale prova eseguire:
 
 1. **Ellisse**: crea `new Ellipse(100, 100, 200, 300)` e la mostra con `draw()`.
 2. **Rettangolo**: crea un `Rectangle`, imposta il rosso e lo riempie con `fill()`.
