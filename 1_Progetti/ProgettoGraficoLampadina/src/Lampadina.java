@@ -122,6 +122,10 @@ public class Lampadina {
         this.potenza = potenza;
         if (potenza == 100 && lampadina.getWidth() == minD) {
             lampadina.grow(maxD - minD, maxD - minD);
+        }else{
+            double diametroTarget = minD + ((this.potenza / 100.0) * (maxD - minD));
+            double delta = (diametroTarget - lampadina.getWidth()) / 2.0;
+            lampadina.grow(delta, delta);
         }
         aggiornaPosizioneTesto();
     }
